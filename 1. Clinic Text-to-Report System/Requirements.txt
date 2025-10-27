@@ -1,0 +1,10 @@
+
+kivy==2.3.2
+kivymd==1.1.1
+plyer==2.0.0
+fpdf==1.7.2
+torch==2.1.0
+transformers==4.35.0
+pandas==2.1.1
+datasets==2.13.1
+faker==25.2.0

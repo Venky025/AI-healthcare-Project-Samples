@@ -1,0 +1,187 @@
+ScreenManager:
+    InputScreen:
+        name: 'input'
+    OutputScreen:
+        name: 'output'
+
+<InputScreen>:
+    id: main_layout
+    md_bg_color: 1,1,1,1 
+    MDBoxLayout:
+        orientation: "vertical"
+        padding: "24dp"
+        spacing: "16dp"
+
+        # top bar for theme toggle
+        MDBoxLayout:
+            adaptive_height: True
+            padding: "0dp","16dp","0dp","0dp"
+            orientation: "horizontal"
+
+            MDLabel:
+                text: "NER App"
+                font_style: "H5"
+                halign: "left"
+                adaptive_height: True
+                size_hint_x: 0.3
+                theme_text_color: "Custom"
+                text_color: app.label_color
+
+            MDBoxLayout:
+                orientation: "horizontal"
+                adaptive_height: True
+                spacing: dp(6)
+                size_hint_x: None
+                adaptive_width: True
+                pos_hint: {'top': 1 ,'right': 0.05}
+
+                MDLabel:
+                    text: "Dark mode"
+                    adaptive_size: True
+                    halign: "center"
+                    valign: "middle"
+                    theme_text_color: "Custom"
+                    text_color: app.label_color
+
+                MDSwitch:
+                    id: theme_switch
+                    size_hint: None, None
+                    size: dp(36), dp(20)
+                    active: app.theme_cls.theme_style == "Dark"
+                    on_active: app.toggle_theme(self.active)
+                    pos_hint: {'center_y': 0.5}
+        
+        MDTextField:
+            id: patient_input
+            hint_text: "enter patient details here..."
+            mode: "rectangle"
+            multiline: True
+            height: "200dp"
+            size_hint_y: None
+            helper_text: "E.g., Patient Name Venkat, Age 22,..."
+            helper_text_mode: "on_focus"
+            theme_text_color: "Custom"
+            text_color: app.label_color
+            line_color_normal: app.label_color
+            line_color_focus: app.label_color
+            hint_text_color_normal: app.label_color
+            helper_text_color_normal: app.label_color
+            hint_text_color_focus: app.label_color
+            helper_text_color_focus: app.label_color
+
+        # spacer
+        MDBoxLayout:
+            size_hint_y: 0.8
+            
+        #submit button
+        MDRaisedButton:
+            text: "submit"
+            on_release: app.process_input(patient_input.text)
+            size_hint_x: 1
+            pos_hint: {'center_x': 0.5}
+
+<OutputScreen>:
+    MDBoxLayout:
+        orientation: 'vertical'
+        padding: "24dp"
+        spacing: "16dp"
+
+        MDTopAppBar:
+            title: "NER Results"
+            left_action_items: [['arrow-left', lambda x: app.go_to_input()]]
+            md_bg_color: app.theme_cls.primary_color
+            specific_text_color: 1,1,1,1
+            text_color: app.label_color
+        
+        MDLabel:
+            text: "Extracted Information"
+            font_style: "H6"
+            size_hint_y: None
+            height: self.texture_size[1]
+            theme_text_color: "Custom"
+            text_color: app.label_color
+        
+        MDBoxLayout:
+            id: scroll_container
+            orientation: 'vertical'
+            adaptive_height: True
+            spacing: dp(8)
+
+        #display area for tags
+            MDScrollView:
+                id: ner_scroll
+                do_scroll_x: False
+                do_scroll_y: False
+                size_hint_y: None
+                height: dp(150)
+                bar_width: dp(6)
+                MDList:
+                    id: ner_list
+
+            MDRaisedButton:
+                id : show_more_button
+                text: "Show More"
+                pos_hint: {"right_x": 0.5}
+                on_release: app.toggle_NER_scroll(ner_scroll, self)
+        Widget:
+            size_hint_y: 0.2
+
+        MDBoxLayout:
+            orientation: "horizontal"
+            size_hint_y: None
+            height: dp(60)
+            spacing: dp(8)
+            padding: [dp(10), dp(5), dp(10), dp(5)]
+
+            MDIconButton:
+                icon: "plus-circle"
+                size_hint: None, None
+                size: dp(60), dp(60)
+                icon_size: dp(32)
+                theme_icon_color: "Custom"
+                icon_color: app.theme_cls.primary_color
+                on_release: app.select_logo()
+
+            MDTextField:
+                id : DOCINFO
+                hint_text: "About doctor (Max 80 chars)"
+                multiline: True
+                mode: "rectangle"
+                max_text_length: 80
+                size_hint_x: 0.86
+                helper_text: "E.g. MBBS, MD — General Physician,..."
+                helper_text_mode: "persistent"
+                theme_text_color: "Custom"
+                line_color_normal: app.label_color
+                line_color_focus: app.label_color
+                hint_text_color_normal: app.label_color
+                helper_text_color_normal: app.label_color
+                hint_text_color_focus: app.label_color
+                helper_text_color_focus: app.label_color
+
+            MDIconButton:
+                icon: "send-circle"
+                size_hint: None, None
+                size : dp(60), dp(60)
+                icon_size: dp(40)
+                theme_icon_color: "Custom"
+                icon_color: app.theme_cls.primary_color
+                pos_hint: {"right": 1, "center_y": 0.5}
+                on_release: app.save_doctor_info(DOCINFO.text)
+    
+        MDLabel:
+            id: logo_label
+            text: "Tap + to add logo"
+            size_hint_y: None
+            height: dp(20)
+            font_size: dp(12)
+            halign: "left"
+            padding: [dp(10), 0]
+            theme_text_color: "Custom"
+            text_color: app.label_color
+
+        MDRaisedButton:
+            text: "Generate PDF"
+            pos_hint: {"center_x": 0.5}
+            mg_bg_color: app.theme_cls.primary_color
+            on_release: app.PDF_Gen()
