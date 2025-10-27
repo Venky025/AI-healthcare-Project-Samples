@@ -53,13 +53,13 @@ A focused experiment in **fine-tuning DistilGPT** for healthcare-related convers
 
 ---
 
-## 🧩 Tech Stack Overview
+##  Tech Stack Overview
 - **Languages:** Python, C#, Dart
 - **Frameworks & Tools:** Unity, spaCy, FPDF, Hugging Face Transformers, kivy, Skybox AI, OpenShot, HandBrake
 - **Domains Covered:** Virtual Therapy, Clinical NLP, Model Fine-tuning
 
 ---
-## 👨‍💻 Author
+##  Author
 **Sri Venkat Mariappan**
 AI & Machine Learning Enthusiast | Focused on building real-world solutions using ML, NLP, and VR.
 
